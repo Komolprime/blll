@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HayvonBozor — hayvon sotib oling va soting</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1f4d3a;--g2:#2f7a57;--y:#f0a202;--bg:#eef5ee;--ink:#17261f;--mut:#5d6f64;--w:#fff;--line:#d5e2d6}
+*{box-sizing:border-box;margin:0}
+body{font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+h1,h2,h3{font-family:Fraunces,Georgia,serif}
+header{position:sticky;top:0;z-index:20;background:var(--g);color:#fff;box-shadow:0 2px 14px #0003}
+.bar{max-width:1150px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-family:Fraunces,serif;font-weight:800;font-size:1.5rem;margin-right:auto;text-decoration:none;color:#fff}
+.btn{border:0;border-radius:12px;padding:11px 18px;font:800 1rem Nunito;cursor:pointer;transition:.15s}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.btn-y{background:var(--y);color:#2b1d00}.btn-y:hover{transform:translateY(-2px)}
+.btn-w{background:#ffffff22;color:#fff}.btn-w:hover{background:#ffffff40}
+.btn-g{background:var(--g);color:#fff}.btn-g:disabled{background:#a9b9ae;cursor:not-allowed}
+.plus{font-size:1.3rem;line-height:1;margin-right:6px}
+.hero{background:linear-gradient(135deg,var(--g) 0%,var(--g2) 100%);color:#fff;padding:46px 18px 110px;position:relative;overflow:hidden}
+.hero .in{max-width:1150px;margin:auto;position:relative}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);max-width:640px;line-height:1.1}
+.hero p{margin-top:12px;max-width:520px;opacity:.92;font-size:1.1rem}
+.emo{position:absolute;right:0;top:-10px;font-size:7rem;opacity:.16;letter-spacing:10px;white-space:nowrap;user-select:none}
+.panel{max-width:1050px;margin:-76px auto 0;background:var(--w);border-radius:22px;padding:22px;box-shadow:0 14px 40px #1f4d3a33;position:relative}
+.panel h2{font-size:1.4rem;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+label{display:block;font-weight:800;font-size:.9rem;margin-bottom:4px}
+input,select,textarea{width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:12px;font:600 1rem Nunito;background:#fbfdfb;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--g2)}
+select:disabled{background:#eef0ee;color:#93a097}
+.acts{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+main{max-width:1150px;margin:34px auto;padding:0 18px}
+main h2{font-size:1.7rem;margin-bottom:4px}
+.sub{color:var(--mut);margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.card{background:var(--w);border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:0 4px 16px #1f4d3a1a;transition:.2s;border:0;text-align:left;font:inherit;color:inherit;padding:0}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 28px #1f4d3a33}
+.card img{width:100%;height:190px;object-fit:cover;display:block;background:#dfe9df}
+.cb{padding:14px 16px 16px}
+.cb h3{font-size:1.15rem}
+.price{color:var(--g2);font-weight:800;font-size:1.2rem;margin:2px 0}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{background:#e6f1e7;color:var(--g);font-weight:700;font-size:.8rem;padding:3px 10px;border-radius:99px}
+.empty{background:var(--w);border:2px dashed #b9cfbc;border-radius:20px;padding:44px 20px;text-align:center;color:var(--mut)}
+.empty .big{font-size:3.2rem}
+.note{background:#fff6dc;border-left:5px solid var(--y);padding:10px 14px;border-radius:10px;margin-bottom:16px;font-weight:600}
+.modal{position:fixed;inset:0;background:#0a1a1099;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px;z-index:50}
+.modal.open{display:flex}
+.box{background:#fff;border-radius:22px;max-width:640px;width:100%;padding:24px;position:relative;animation:pop .2s}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.x{position:absolute;right:14px;top:12px;background:#eef2ee;border:0;border-radius:50%;width:36px;height:36px;font-size:1.2rem;cursor:pointer}
+.box h2{margin-bottom:14px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f .full{grid-column:1/-1}
+.prev{max-width:100%;max-height:200px;border-radius:12px;margin-top:8px;display:none}
+.hint{font-size:.85rem;color:#b3541e;font-weight:700;margin-top:8px;min-height:1.2em}
+.dimg{width:100%;max-height:340px;object-fit:cover;border-radius:14px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+footer{text-align:center;color:var(--mut);padding:30px 10px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--g);color:#fff;padding:12px 22px;border-radius:14px;font-weight:800;transition:.3s;z-index:99}
+.toast.show{transform:translateX(-50%)}
+@media(max-width:560px){.f{grid-template-columns:1fr}.emo{font-size:4rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="logo" href="#">🐾 HayvonBozor</a>
+  <button class="btn btn-w" onclick="document.getElementById('sPanel').scrollIntoView({behavior:'smooth'})">🔍 Qidiruv</button>
+  <button class="btn btn-y" onclick="openPost()"><span class="plus">+</span>Hayvon sotish</button>
+</div></header>
+
+<section class="hero"><div class="in">
+  <div class="emo">🐄🐑🐎🐇</div>
+  <h1>Kerakli hayvonni toping yoki o‘zingiznikini soting</h1>
+  <p>Butun O‘zbekiston bo‘ylab e’lonlar: chorva, parranda, uy hayvonlari va baliqlar.</p>
+</div></section>
+
+<section class="panel" id="sPanel">
+  <h2>Hayvon qidirish</h2>
+  <div class="grid">
+    <div><label>Hayvon</label><select id="sA"></select></div>
+    <div><label>Zoti</label><select id="sB" disabled></select></div>
+    <div><label>Yoshi</label><select id="sAge"></select></div>
+    <div><label>Jinsi</label><select id="sG"></select></div>
+    <div><label>Narxi (so‘m)</label><input id="sP" inputmode="numeric" placeholder="Masalan: 5000000" autocomplete="off"></div>
+    <div><label>Viloyat</label><select id="sV"></select></div>
+  </div>
+  <div class="acts"><button class="btn btn-g" onclick="search()">🔍 Qidirish</button><button class="btn btn-w" style="background:#e6f1e7;color:var(--g)" onclick="resetSearch()">Tozalash</button></div>
+</section>
+
+<main>
+  <h2 id="title">Tavsiya etilgan hayvonlar</h2>
+  <p class="sub" id="sub">Eng so‘nggi e’lonlar</p>
+  <div id="msg"></div>
+  <div class="cards" id="cards"></div>
+</main>
+<footer>© HayvonBozor — ishonchli hayvon bozori</footer>
+
+<!-- Sotish oynasi -->
+<div class="modal" id="mPost"><div class="box">
+  <button class="x" onclick="closeM('mPost')" aria-label="Yopish">×</button>
+  <h2>Hayvon sotish e’loni</h2>
+  <div class="f">
+    <div><label>Hayvon *</label><select id="pA"></select></div>
+    <div><label>Zoti *</label><select id="pB" disabled></select></div>
+    <div><label>Narxi (so‘m) *</label><input id="pP" inputmode="numeric" placeholder="Faqat raqam" autocomplete="off"></div>
+    <div><label>Yoshi *</label><select id="pAge"></select></div>
+    <div><label>Jinsi *</label><select id="pG"></select></div>
+    <div><label>Viloyat *</label><select id="pV"></select></div>
+    <div class="full"><label>Telefon raqam *</label><input id="pT" inputmode="numeric" maxlength="12" placeholder="Masalan: 901234567" autocomplete="off"></div>
+    <div class="full"><label>Qo‘shimcha tavsif</label><textarea id="pD" rows="3" placeholder="Hayvon haqida xohlagan ma’lumotni yozing"></textarea></div>
+    <div class="full"><label>Rasm *</label><input type="file" id="pI" accept="image/*"><img class="prev" id="pPrev" alt="Rasm"></div>
+  </div>
+  <div class="hint" id="hint"></div>
+  <div class="acts"><button class="btn btn-g" id="pBtn" onclick="publish()" disabled>E’lonni joylash</button></div>
+</div></div>
+
+<!-- Tafsilot oynasi -->
+<div class="modal" id="mView"><div class="box"><button class="x" onclick="closeM('mView')" aria-label="Yopish">×</button><div id="vBody"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const ANIMALS={
+"Kuchuk":["Nemis ovcharkasi","Alabay (O‘rta Osiyo ovcharkasi)","Labrador","Xaski","Mahalliy","Boshqa"],
+"Mushuk":["Britaniya","Fors","Siam","Mayn-kun","Mahalliy","Boshqa"],
+"Mol":["Golshteyn","Angus","Gereford","Simmental","Shvits","Qora-ola","Qizil cho‘l"],
+"Qo‘y":["Hisor","Edilboy","Merinos","Romanov","Qorako‘l","Dorper","Jaydari"],
+"Echki":["Zaanen","Anglonubiya","Bur (Boer)","Alp","Toggenburg","La-Mancha","Oberxazli Orenburg","Angora","Kashmir","Don","Pridonsk","Gorkiy","Mahalliy o‘zbek echkisi"],
+"Quyon":["Yangi Zelandiya oq","Kaliforniya","Angora","Rex","Flandr","Kapalak","Sovet shinshillasi"],
+"Ot":["Axaltaka","Arab oti","Ingliz zotdor oti","Friz","Orlov yo‘rg‘asi","Qorabayir","Budyonniy"],
+"G‘oz":["Tuluza","Xitoy","Embden","Afrika","Xolmogor","Linda"],
+"O‘rdak":["Pekin","Muskus","Xaki-Kempbell","Hind yuguruvchisi","Ruan","Shved ko‘k"],
+"Jo‘ja":["Broyler","Leggorn","Rod-Aylend","Mahalliy","Boshqa"],
+"Xo‘roz":["Brahma","Kohinxin","Leggorn","Rod-Aylend","Orpington","Ayam Tsemani","Shamo"],
+"Tovuq":["Leggorn","Rod-Aylend","Orpington","Sasseks","Plimutrok","Brahma","Kornish"],
+"Tovus":["Hind tovusi (ko‘k tovus)","Yashil tovus","Oq tovus","Qora yelkali tovus","Spalding tovusi","Cameo tovusi","Purple tovusi","Pied tovusi"],
+"Baliq":["Zog‘ora baliq (karp)","Oq amur","Oq do‘ngpeshona","Ola do‘ngpeshona","Oltin baliq","Koi karp","Forel","Laqqa baliq","Sudak","Cho‘rtan","Oqcha","Ilonbosh","Guppi","Betta (jangchi baliq)","Skalariya","Neon","Molly","Diskus","Guralar","Osyotr","Pangasius","Tilapiya","Losos","Tunets"]
+};
+const EMO={"Kuchuk":"🐕","Mushuk":"🐈","Mol":"🐄","Qo‘y":"🐑","Echki":"🐐","Quyon":"🐇","Ot":"🐎","G‘oz":"🪿","O‘rdak":"🦆","Jo‘ja":"🐤","Xo‘roz":"🐓","Tovuq":"🐔","Tovus":"🦚","Baliq":"🐟"};
+const VIL=["Andijon viloyati","Buxoro viloyati","Farg‘ona viloyati","Jizzax viloyati","Xorazm viloyati","Namangan viloyati","Navoiy viloyati","Qashqadaryo viloyati","Samarqand viloyati","Sirdaryo viloyati","Surxondaryo viloyati","Toshkent viloyati","Qoraqalpog‘iston Respublikasi","Toshkent shahri"];
+const $=id=>document.getElementById(id);
+const opts=(arr,ph)=>`<option value="">${ph}</option>`+arr.map(x=>`<option>${x}</option>`).join("");
+const animalNames=Object.keys(ANIMALS), ages=Array.from({length:20},(_,i)=>i+1);
+
+// Select to'ldirish
+$("sA").innerHTML=opts(animalNames.map(a=>a),"Hammasi").replace(/<option>([^<]+)<\/option>/g,(m,a)=>`<option value="${a}">${EMO[a]} ${a}</option>`);
+$("pA").innerHTML=$("sA").innerHTML.replace("Hammasi","Tanlang");
+for(const p of ["s","p"]){
+  const ph=p==="s"?"Hammasi":"Tanlang";
+  $(p+"B").innerHTML=opts([],p==="s"?"Avval hayvonni tanlang":"Avval hayvonni tanlang");
+  $(p+"Age").innerHTML=opts(ages.map(a=>a),ph).replace(/<option>(\d+)<\/option>/g,'<option value="$1">$1 yosh</option>');
+  $(p+"G").innerHTML=opts(["Erkak","Ayol"],ph);
+  $(p+"V").innerHTML=opts(VIL,ph);
+  $(p+"A").onchange=()=>{const a=$(p+"A").value,b=$(p+"B");
+    b.disabled=!a; b.innerHTML=a?opts(ANIMALS[a],ph):opts([],"Avval hayvonni tanlang"); check();};
+}
+// Faqat raqam
+for(const id of ["sP","pP","pT"]) $(id).addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"");check();});
+["pB","pAge","pG","pV"].forEach(id=>$(id).addEventListener("change",check));
+
+// Saqlash
+let ads=[];
+try{ads=JSON.parse(localStorage.getItem("hb_ads")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("hb_ads",JSON.stringify(ads));return true}catch(e){return false}};
+
+// Rasm
+let imgData="";
+$("pI").onchange=e=>{
+  const f=e.target.files[0]; imgData=""; $("pPrev").style.display="none";
+  if(!f||!f.type.startsWith("image/")){e.target.value="";toast("Faqat rasm yuklash mumkin");check();return}
+  const r=new FileReader();
+  r.onload=()=>{const im=new Image();im.onload=()=>{
+    const s=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement("canvas");
+    c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+    imgData=c.toDataURL("image/jpeg",.75);$("pPrev").src=imgData;$("pPrev").style.display="block";check();};
+    im.src=r.result;};
+  r.readAsDataURL(f);
+};
+
+// Tekshiruv
+function check(){
+  const need={"hayvon":$("pA").value,"zot":$("pB").value,"narx":$("pP").value,"yosh":$("pAge").value,"jins":$("pG").value,"viloyat":$("pV").value,"telefon":$("pT").value.length>=9,"rasm":imgData};
+  const miss=Object.keys(need).filter(k=>!need[k]);
+  $("pBtn").disabled=miss.length>0;
+  $("hint").textContent=miss.length?"To‘ldirilmagan: "+miss.join(", "):"";
+}
+function openPost(){$("mPost").classList.add("open");check()}
+function closeM(id){$(id).classList.remove("open")}
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"))});
+
+function publish(){
+  if($("pBtn").disabled)return;
+  ads.unshift({id:Date.now(),a:$("pA").value,b:$("pB").value,p:+$("pP").value,age:+$("pAge").value,g:$("pG").value,v:$("pV").value,t:$("pT").value,d:$("pD").value.trim(),img:imgData});
+  if(!save()){ads.shift();toast("Xotira to‘lgan. Kichikroq rasm tanlang");return}
+  ["pA","pP","pAge","pG","pV","pT","pD","pI"].forEach(i=>$(i).value="");
+  $("pB").innerHTML=opts([],"Avval hayvonni tanlang");$("pB").disabled=true;
+  imgData="";$("pPrev").style.display="none";
+  closeM("mPost");resetSearch();toast("E’lon joylandi ✅");
+  window.scrollTo({top:$("cards").offsetTop-120,behavior:"smooth"});
+}
+
+// Ko'rsatish
+const fmt=n=>Number(n).toLocaleString("uz-UZ").replace(/,/g," ")+" so‘m";
+function render(list){
+  $("cards").innerHTML=list.map(x=>`<button class="card" onclick="view(${x.id})">
+    <img src="${x.img}" alt="${x.a} ${x.b}"><div class="cb"><h3>${EMO[x.a]} ${x.a} — ${x.b}</h3>
+    <div class="price">${fmt(x.p)}</div>
+    <div class="tags"><span class="tag">${x.age} yosh</span><span class="tag">${x.g}</span><span class="tag">📍 ${x.v}</span></div></div></button>`).join("");
+}
+function showHome(){
+  $("title").textContent="Tavsiya etilgan hayvonlar";$("sub").textContent="Eng so‘nggi e’lonlar";$("msg").innerHTML="";
+  if(!ads.length){$("cards").innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="big">🐮🐑🐇</div><h3>Hozircha e’lonlar yo‘q</h3><p>Birinchi bo‘lib e’lon joylang — tepadagi «+ Hayvon sotish» tugmasini bosing.</p></div>`;return}
+  render(ads.slice(0,12));
+}
+function view(id){
+  const x=ads.find(a=>a.id===id);if(!x)return;
+  const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  $("vBody").innerHTML=`<img class="dimg" src="${x.img}" alt=""><h2>${EMO[x.a]} ${x.a} — ${x.b}</h2>
+  <div class="price" style="font-size:1.6rem">${fmt(x.p)}</div>
+  <div class="row"><span>Yoshi</span><b>${x.age} yosh</b></div><div class="row"><span>Jinsi</span><b>${x.g}</b></div>
+  <div class="row"><span>Viloyat</span><b>${x.v}</b></div>
+  <div class="row"><span>Telefon</span><b><a href="tel:+998${x.t.slice(-9)}">${x.t}</a></b></div>
+  ${x.d?`<p style="margin-top:12px">${esc(x.d)}</p>`:""}`;
+  $("mView").classList.add("open");
+}
+
+// Qidiruv: aniq mos, bo'lmasa yaqinlari
+function search(){
+  const q={a:$("sA").value,b:$("sB").value,age:+$("sAge").value,g:$("sG").value,v:$("sV").value,p:+$("sP").value};
+  const keys=Object.keys(q).filter(k=>q[k]);
+  if(!keys.length){resetSearch();return}
+  const test=(x,k)=>k==="p"?(x.p>=q.p*.7&&x.p<=q.p*1.3):k==="age"?Math.abs(x.age-q.age)<=0&&x.age===q.age:x[k]===q[k];
+  const scored=ads.map(x=>({x,s:keys.filter(k=>test(x,k)).length,w:keys.reduce((n,k)=>n+(test(x,k)?(k==="a"?3:k==="b"?2:1):0),0)}));
+  const exact=scored.filter(o=>o.s===keys.length).map(o=>o.x);
+  $("title").textContent="Qidiruv natijalari";
+  if(exact.length){$("sub").textContent=exact.length+" ta mos e’lon topildi";$("msg").innerHTML="";render(exact);}
+  else{
+    const near=scored.filter(o=>o.s>0).sort((a,b)=>b.w-a.w).map(o=>o.x);
+    $("sub").textContent="";
+    if(near.length){$("msg").innerHTML='<div class="note">Aynan mos e’lon topilmadi. Sizga yaqinroq e’lonlar:</div>';render(near);}
+    else{$("msg").innerHTML='<div class="note">Mos e’lon topilmadi. Mana boshqa e’lonlar:</div>';ads.length?render(ads.slice(0,12)):showHome();}
+  }
+  $("msg").scrollIntoView({behavior:"smooth"});
+}
+function resetSearch(){["sA","sAge","sG","sV","sP"].forEach(i=>$(i).value="");$("sB").innerHTML=opts([],"Avval hayvonni tanlang");$("sB").disabled=true;showHome()}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2600)}
+showHome();
+</script>
+</body>
+</html>
